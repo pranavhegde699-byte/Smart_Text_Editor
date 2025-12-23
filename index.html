@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Text Editor</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="main-wrapper">
+  
+  <div class="editor-container">
+    
+    <div class="toolbar">
+      
+      <div class="toolbar-row">
+        <input type="text" id="fileName" value="Untitled" placeholder="File Name" />
+        
+        <div class="group">
+          <button onclick="newFile()" title="New File"><i class="fa fa-file"></i></button>
+          <button onclick="saveTxt()" title="Save as TXT"><i class="fa fa-save"></i></button>
+          <button onclick="printDoc()" title="Print / PDF"><i class="fa fa-print"></i></button>
+        </div>
+
+        <div class="divider"></div>
+
+        <select onchange="formatDoc('formatBlock', this.value); this.selectedIndex=0;">
+          <option value="" selected hidden>Heading</option>
+          <option value="<h1>">Heading 1</option>
+          <option value="<h2>">Heading 2</option>
+          <option value="<h3>">Heading 3</option>
+          <option value="<p>">Paragraph</option>
+        </select>
+
+        <select onchange="formatDoc('fontName', this.value); this.selectedIndex=0;">
+          <option value="" selected hidden>Font</option>
+          <option value="Arial">Arial</option>
+          <option value="Courier New">Courier New</option>
+          <option value="Georgia">Georgia</option>
+          <option value="Times New Roman">Times New Roman</option>
+          <option value="Verdana">Verdana</option>
+        </select>
+        
+        <div class="color-picker-wrapper" title="Text Color">
+            <i class="fa fa-font" style="color: #333"></i>
+            <input type="color" oninput="formatDoc('foreColor', this.value)">
+        </div>
+
+        <div class="color-picker-wrapper" title="Highlight Color">
+            <i class="fa fa-highlighter" style="color: #333"></i>
+            <input type="color" oninput="formatDoc('hiliteColor', this.value)">
+        </div>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="group">
+          <button onclick="formatDoc('undo')" title="Undo"><i class="fa fa-rotate-left"></i></button>
+          <button onclick="formatDoc('redo')" title="Redo"><i class="fa fa-rotate-right"></i></button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="group">
+          <button onclick="formatDoc('bold')" title="Bold"><i class="fa fa-bold"></i></button>
+          <button onclick="formatDoc('italic')" title="Italic"><i class="fa fa-italic"></i></button>
+          <button onclick="formatDoc('underline')" title="Underline"><i class="fa fa-underline"></i></button>
+          <button onclick="formatDoc('strikeThrough')" title="Strikethrough"><i class="fa fa-strikethrough"></i></button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="group">
+          <button onclick="formatDoc('justifyLeft')" title="Align Left"><i class="fa fa-align-left"></i></button>
+          <button onclick="formatDoc('justifyCenter')" title="Align Center"><i class="fa fa-align-center"></i></button>
+          <button onclick="formatDoc('justifyRight')" title="Align Right"><i class="fa fa-align-right"></i></button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="group">
+          <button onclick="formatDoc('insertOrderedList')" title="Ordered List"><i class="fa fa-list-ol"></i></button>
+          <button onclick="formatDoc('insertUnorderedList')" title="Unordered List"><i class="fa fa-list"></i></button>
+          <button onclick="addLink()" title="Insert Link"><i class="fa fa-link"></i></button>
+          <button onclick="addImage()" title="Insert Image"><i class="fa fa-image"></i></button>
+        </div>
+
+        <div class="spacer"></div>
+
+        <div class="group special-features">
+           <button id="voiceBtn" onclick="toggleVoice()" title="Voice Typing">
+             <i class="fa fa-microphone"></i>
+           </button>
+           <button onclick="smartPolish()" title="Smart Grammar Fix">
+             <i class="fa fa-wand-magic-sparkles"></i>
+           </button>
+           <button onclick="toggleTheme()" title="Toggle Dark Mode">
+             <i class="fa fa-moon"></i>
+           </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="content" contenteditable="true" spellcheck="true" placeholder="Type something... (Select text to change fonts)"></div>
+
+    <div class="status-bar">
+      <span id="status">Words: 0 | Chars: 0</span>
+      <span id="voiceStatus" style="display:none; color: #e63946; font-weight: bold;">
+        <i class="fa fa-circle fa-beat-fade" style="font-size: 10px;"></i> Listening...
+      </span>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

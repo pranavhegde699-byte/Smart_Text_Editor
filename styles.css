@@ -1,0 +1,182 @@
+:root {
+  --bg-color: #f3f4f6;
+  --editor-bg: #ffffff;
+  --text-color: #1f2937;
+  --border-color: #e5e7eb;
+  --toolbar-bg: #f9fafb;
+  --hover-bg: #e5e7eb;
+  --accent-color: #3b82f6;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] {
+  --bg-color: #111827;
+  --editor-bg: #1f2937;
+  --text-color: #f3f4f6;
+  --border-color: #374151;
+  --toolbar-bg: #1f2937;
+  --hover-bg: #374151;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+}
+
+/* Reset basics, but DO NOT enforce font-family globally on * */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* Apply default font only to UI elements, not the editor content internals */
+body, button, input, select, .status-bar {
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: var(--bg-color);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 30px 20px;
+}
+
+.editor-container {
+  width: 100%;
+  max-width: 900px;
+  background: var(--editor-bg);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  height: 85vh;
+}
+
+/* --- TOOLBAR --- */
+.toolbar {
+  background: var(--toolbar-bg);
+  padding: 10px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.toolbar-row:last-child { margin-bottom: 0; }
+
+#fileName {
+  padding: 6px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-color);
+  background: var(--editor-bg);
+  width: 180px;
+}
+
+select {
+  padding: 6px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--editor-bg);
+  color: var(--text-color);
+  cursor: pointer;
+  outline: none;
+}
+
+button {
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  color: var(--text-color);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+}
+button:hover { background: var(--hover-bg); }
+button.active { background: #dbeafe; color: var(--accent-color); }
+
+[data-theme="dark"] button.active { background: #374151; color: #60a5fa; }
+
+/* Divider */
+.divider { width: 1px; height: 24px; background: var(--border-color); margin: 0 4px; }
+.spacer { flex-grow: 1; }
+.group { display: flex; gap: 2px; }
+
+/* Color Picker */
+.color-picker-wrapper {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-color);
+  border-radius: 6px;
+}
+.color-picker-wrapper:hover { background: var(--hover-bg); }
+.color-picker-wrapper input[type="color"] {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  opacity: 0; cursor: pointer;
+}
+
+/* Voice Button Animation */
+button#voiceBtn.recording { color: #ef4444; background: #fee2e2; animation: pulse 1.5s infinite; }
+[data-theme="dark"] button#voiceBtn.recording { background: #451a1a; }
+@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+/* --- CONTENT AREA --- */
+#content {
+  flex-grow: 1;
+  padding: 40px;
+  outline: none;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-color);
+  overflow-y: auto;
+  /* Default font for content */
+  font-family: 'Inter', sans-serif; 
+}
+
+/* Ensure images inserted don't overflow */
+#content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin: 10px 0;
+}
+
+#content:empty:before {
+  content: attr(placeholder);
+  color: #9ca3af;
+  pointer-events: none;
+  display: block; 
+}
+
+/* Heading Styles */
+#content h1 { font-size: 2.5em; font-weight: 700; border-bottom: 2px solid var(--border-color); margin: 0.6em 0; }
+#content h2 { font-size: 2em; font-weight: 600; margin: 0.5em 0; color: #3b82f6; }
+#content h3 { font-size: 1.5em; font-weight: 600; margin: 0.5em 0; }
+#content p { margin-bottom: 1em; }
+
+/* --- STATUS BAR --- */
+.status-bar {
+  padding: 10px 20px;
+  background: var(--toolbar-bg);
+  border-top: 1px solid var(--border-color);
+  color: #6b7280;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
